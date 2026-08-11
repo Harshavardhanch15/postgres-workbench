@@ -1,0 +1,161 @@
+/*
+===============================================================================
+Project      : PostgreSQL Workbench
+Module       : Shopping & Orders
+Script       : 05_payments_data.sql
+Description  : Inserts sample payment records for customer orders.
+===============================================================================
+*/
+
+INSERT INTO payments 
+(
+    payment_reference,
+    order_id,
+    amount,
+    currency,
+    payment_status,
+    payment_method,
+    gateway_name,
+    gateway_payment_id,
+    gateway_order_id
+)
+
+SELECT 
+    v.payment_reference,
+    o.order_id,
+    v.amount,
+    v.currency,
+    v.payment_status,
+    v.payment_method,
+    v.gateway_name,
+    v.gateway_payment_id,
+    v.gateway_order_id
+FROM
+(
+    VALUES 
+        (
+        'PAY-100001',
+        'ORD-100001',
+        92997.00,
+        'INR',
+        'CAPTURED',
+        'UPI',
+        'RAZORPAY',
+        'pay_rzp_100001',
+        'order_rzp_100001'
+    ),
+    (
+        'PAY-100002',
+        'ORD-100002',
+        99998.00,
+        'INR',
+        'AUTHORIZED',
+        'CARD',
+        'RAZORPAY',
+        'pay_rzp_100002',
+        'order_rzp_100002'
+    ),
+    (
+        'PAY-100003',
+        'ORD-100003',
+        102998.00,
+        'INR',
+        'CAPTURED',
+        'CARD',
+        'RAZORPAY',
+        'pay_rzp_100003',
+        'order_rzp_100003'
+    ),
+    (
+        'PAY-100004',
+        'ORD-100004',
+        17998.00,
+        'INR',
+        'CAPTURED',
+        'UPI',
+        'RAZORPAY',
+        'pay_rzp_100004',
+        'order_rzp_100004'
+    ),
+    (
+        'PAY-100005',
+        'ORD-100005',
+        66997.00,
+        'INR',
+        'CAPTURED',
+        'NETBANKING',
+        'RAZORPAY',
+        'pay_rzp_100005',
+        'order_rzp_100005'
+    ),
+    (
+        'PAY-100006',
+        'ORD-100006',
+        74998.00,
+        'INR',
+        'AUTHORIZED',
+        'CARD',
+        'RAZORPAY',
+        'pay_rzp_100006',
+        'order_rzp_100006'
+    ),
+    (
+        'PAY-100007',
+        'ORD-100007',
+        13498.00,
+        'INR',
+        'CAPTURED',
+        'UPI',
+        'RAZORPAY',
+        'pay_rzp_100007',
+        'order_rzp_100007'
+    ),
+    (
+        'PAY-100008',
+        'ORD-100008',
+        17998.00,
+        'INR',
+        'PENDING',
+        'UPI',
+        'RAZORPAY',
+        NULL,
+        'order_rzp_100008'
+    ),
+    (
+        'PAY-100009',
+        'ORD-100009',
+        2298.00,
+        'INR',
+        'CAPTURED',
+        'CARD',
+        'RAZORPAY',
+        'pay_rzp_100009',
+        'order_rzp_100009'
+    ),
+    (
+        'PAY-100010',
+        'ORD-100010',
+        6297.00,
+        'INR',
+        'FAILED',
+        'CARD',
+        'RAZORPAY',
+        NULL,
+        'order_rzp_100010'
+    )
+
+) AS v 
+(
+    payment_reference,
+    order_number,
+    amount,
+    currency,
+    payment_status,
+    payment_method,
+    gateway_name,
+    gateway_payment_id,
+    gateway_order_id
+)
+
+JOIN orders o 
+    ON o.order_number = v.order_number;
